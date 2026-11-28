@@ -5,9 +5,18 @@ resources:
   - https://raw.githubusercontent.com/argoproj/argo-cd/v3.4.4/manifests/install.yaml
   - ingress.yaml
   - github-sealed-secret.yaml
-  
+  - dex-github-sealed-secret.yaml  # uncomment once sealed
+
 patches:
   - path: cmd-params-cm.yaml
     target:
       kind: ConfigMap
       name: argocd-cmd-params-cm
+  - path: argocd-cm.yaml
+    target:
+      kind: ConfigMap
+      name: argocd-cm
+  - path: argocd-rbac-cm.yaml
+    target:
+      kind: ConfigMap
+      name: argocd-rbac-cm

@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-rbac-cm
+  namespace: argocd
+data:
+  # Dex only admits members of the configured GitHub org, so all of them get admin.
+  policy.default: role:admin

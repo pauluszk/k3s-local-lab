@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-cm
+  namespace: argocd
+data:
+  url: http://argocd.lab.local
+  dex.config: |
+    connectors:
+      - type: github
+        id: github
+        name: GitHub
+        config:
+          clientID: Ov23lifQL5cUvSNbjGd5 
+          clientSecret: $argocd-dex-github:clientSecret
+          orgs:
+            - name: Pauluszoft-Sandbox
