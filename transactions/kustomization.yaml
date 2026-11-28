@@ -12,6 +12,7 @@ resources:
   - deployment-postgres.yaml
   - service-postgres.yaml
   - pvc-postgres.yaml
+  - pvc-storage.yaml
 
 configMapGenerator:
   - name: transactions-history-config
@@ -19,7 +20,7 @@ configMapGenerator:
       - APP_NAME=TransactionsHistory
       - APP_ENV=production
       - APP_DEBUG=false
-      - APP_URL=http://transaction.local.lab
+      - APP_URL=http://transactions.lab.local
       - APP_LOCALE=hu
       - APP_FALLBACK_LOCALE=hu
       - LOG_CHANNEL=stderr
@@ -33,3 +34,6 @@ configMapGenerator:
       - CACHE_STORE=database
       - QUEUE_CONNECTION=database
       - MAIL_MAILER=log
+      - FILESYSTEM_DISK=local
+      - STATEMENT_DISK=local
+      - LIVEWIRE_TEMPORARY_FILE_UPLOAD_DISK=local

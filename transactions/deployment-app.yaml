@@ -12,6 +12,19 @@ spec:
       labels:
         app: transactions-history-app
     spec:
+      securityContext:
+        fsGroup: 33
+      volumes:
+        - name: storage
+          persistentVolumeClaim:
+            claimName: transactions-history-storage
+      initContainers:
+        - name: prepare-storage
+          image: ghcr.io/pauluszk/transaction-history-app:20261128-121546-snapshot
+          command: ["sh", "-c", "mkdir -p /var/www/html/storage/app/private /var/www/html/storage/app/public"]
+          volumeMounts:
+            - name: storage
+              mountPath: /var/www/html/storage/app
       imagePullSecrets:
         - name: ghcr-secret
       containers:
@@ -26,3 +39,6 @@ spec:
           ports:
             - name: http
               containerPort: 8000
+          volumeMounts:
+            - name: storage
+              mountPath: /var/www/html/storage/app
