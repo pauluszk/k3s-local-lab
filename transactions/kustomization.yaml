@@ -9,6 +9,9 @@ resources:
   - ingress.yaml
   - ghcr-sealed-secret.yaml
   - app-sealed-secret.yaml
+  - deployment-postgres.yaml
+  - service-postgres.yaml
+  - pvc-postgres.yaml
 
 configMapGenerator:
   - name: transactions-history-config
@@ -22,7 +25,7 @@ configMapGenerator:
       - LOG_CHANNEL=stderr
       - LOG_LEVEL=info
       - DB_CONNECTION=pgsql
-      - DB_HOST=postgres
+      - DB_HOST=transactions-history-postgres
       - DB_PORT=5432
       - DB_DATABASE=postgres
       - DB_USERNAME=root
