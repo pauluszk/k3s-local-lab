@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: transactions-history-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: transactions-history-app
+  template:
+    metadata:
+      labels:
+        app: transactions-history-app
+    spec:
+      imagePullSecrets:
+        - name: ghcr-secret
+      containers:
+        - name: app
+          image: ghcr.io/pauluszk/transaction-history-app:20261128-110157-snapshot
+          command: ["sh", "/var/www/html/.docker/app/start-app.sh"]
+          envFrom:
+            - configMapRef:
+                name: transactions-history-config
+            - secretRef:
+                name: transactions-history-secret
+          ports:
+            - name: http
+              containerPort: 8000

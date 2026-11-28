@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: transactions-history-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: transactions-history-worker
+  template:
+    metadata:
+      labels:
+        app: transactions-history-worker
+    spec:
+      imagePullSecrets:
+        - name: ghcr-secret
+      containers:
+        - name: worker
+          image: ghcr.io/pauluszk/transaction-history-app:20261128-110157-snapshot
+          command: ["sh", "/var/www/html/.docker/app/start-worker.sh"]
+          envFrom:
+            - configMapRef:
+                name: transactions-history-config
+            - secretRef:
+                name: transactions-history-secret

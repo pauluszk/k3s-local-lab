@@ -1,0 +1,31 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: transactions
+
+resources:
+  - deployment-app.yaml
+  - deployment-worker.yaml
+  - service-app.yaml
+  - ingress.yaml
+  - ghcr-sealed-secret.yaml
+
+configMapGenerator:
+  - name: transactions-history-config
+    literals:
+      - APP_NAME=TransactionsHistory
+      - APP_ENV=production
+      - APP_DEBUG=false
+      - APP_URL=http://transaction.local.lab
+      - APP_LOCALE=hu
+      - APP_FALLBACK_LOCALE=hu
+      - LOG_CHANNEL=stderr
+      - LOG_LEVEL=info
+      - DB_CONNECTION=pgsql
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_DATABASE=postgres
+      - DB_USERNAME=root
+      - SESSION_DRIVER=database
+      - CACHE_STORE=database
+      - QUEUE_CONNECTION=database
+      - MAIL_MAILER=log
