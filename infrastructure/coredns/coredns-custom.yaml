@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: coredns-custom
+  namespace: kube-system
+data:
+  # *.lab.local resolves to the ingress-nginx Service inside the cluster too
+  # (e.g. so that argocd-server can reach the Dex issuer at argocd.lab.local).
+  lab-local.override: |
+    rewrite stop {
+      name regex (.+)\.lab\.local\.$ ingress-nginx-controller.ingress-nginx.svc.cluster.local.
+      answer auto
+    }
