@@ -13,7 +13,7 @@ spec:
         app: transactions-history-worker
     spec:
       imagePullSecrets:
-        - name: ghcr-sealed-secret
+        - name: ghcr-secret
       containers:
         - name: worker
           image: ghcr.io/pauluszk/transaction-history-app:20261128-110157-snapshot
