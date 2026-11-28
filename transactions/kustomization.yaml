@@ -8,6 +8,7 @@ resources:
   - service-app.yaml
   - ingress.yaml
   - ghcr-sealed-secret.yaml
+  - app-sealed-secret.yaml
 
 configMapGenerator:
   - name: transactions-history-config
