@@ -20,7 +20,7 @@ spec:
             claimName: transactions-history-storage
       initContainers:
         - name: prepare-storage
-          image: ghcr.io/pauluszk/transaction-history-app:20261128-121546-snapshot
+          image: ghcr.io/pauluszk/transaction-history-app:20261128-125126-snapshot
           command: ["sh", "-c", "mkdir -p /var/www/html/storage/app/private /var/www/html/storage/app/public"]
           volumeMounts:
             - name: storage
@@ -29,7 +29,7 @@ spec:
         - name: ghcr-secret
       containers:
         - name: app
-          image: ghcr.io/pauluszk/transaction-history-app:20261128-121546-snapshot
+          image: ghcr.io/pauluszk/transaction-history-app:20261128-125126-snapshot
           command: ["sh", "/var/www/html/.docker/app/start-app.sh"]
           envFrom:
             - configMapRef:
